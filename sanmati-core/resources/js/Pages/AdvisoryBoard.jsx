@@ -7,6 +7,7 @@ import {
     Quote, 
     Sparkles, 
     Mail, 
+    Phone,
     ExternalLink, 
     UserCircle2, 
     Search, 
@@ -14,7 +15,9 @@ import {
     RefreshCw, 
     Landmark, 
     MapPin, 
-    Globe
+    Globe,
+    Briefcase,
+    Users
 } from 'lucide-react';
 import PageHeader from '../Components/PageHeader';
 import MainLayout from '../Layouts/MainLayout';
@@ -29,6 +32,57 @@ const fadeInUp = {
 };
 
 const ADVISORY_MEMBERS = [
+    {
+        name: "Mrs. Varsha Jyoti Swaroop Jain",
+        title: "Advisory Board Member",
+        designation: "Architect",
+        department: "Town Planning & Architecture",
+        institution: "State Institute for Town Planning (Retd.)",
+        city: "Bhopal",
+        state: "Madhya Pradesh",
+        country: "India",
+        image: "/images/team/Mrs_Varsha_Jyoti_Swaroop_Jain.jpeg",
+        altText: "Mrs. Varsha Jyoti Swaroop Jain – Architect and Advisory Board Member of Sanmati Journal.",
+        email: "",
+        phone: "",
+        profileUrl: "",
+        orcid: "",
+        googleScholar: "",
+        linkedin: "",
+        researchGate: "",
+        website: "",
+        professionalExperience: "Retired from the State Institute for Town Planning.",
+        leadershipPositions: [
+            "Secretary – Dig. Jain Social Group, Lake City, Bhopal.",
+            "Cultural Secretary – Madhya Region, Dig. Jain Federation.",
+            "Committee Member – Tirth Sanrakshan, Bhopal Region.",
+            "Vice President – Dig. Jain Sheetalnath Jain Mandir Mahila Mandal, Bhopal."
+        ],
+        researchInterests: ["Architectural Heritage", "Town Planning", "Urban Spaces", "Cultural Leadership"],
+        biography: "Mrs. Varsha Jyoti Swaroop Jain is an Architect retired from the State Institute for Town Planning. She brings distinguished experience in architecture, town planning, and extensive leadership across cultural, social, and heritage preservation organizations in Madhya Pradesh."
+    },
+    {
+        name: "Dr. Smritikana Ghosh",
+        title: "Advisory Board Member",
+        designation: "Assistant Professor",
+        department: "University Department of Psychology",
+        institution: "Dr. Shyama Prasad Mukherjee University",
+        city: "Ranchi",
+        state: "Jharkhand",
+        country: "India",
+        image: "/images/team/Dr_Smritikana_Ghosh.jpeg",
+        altText: "Dr. Smritikana Ghosh – Assistant Professor, University Department of Psychology, Dr. Shyama Prasad Mukherjee University.",
+        email: "smritikanaghosh@dspmuranchi.ac.in",
+        phone: "+91 9224288331",
+        profileUrl: "",
+        orcid: "",
+        googleScholar: "",
+        linkedin: "",
+        researchGate: "",
+        website: "",
+        researchInterests: ["Cognitive Psychology", "Behavioral Sciences", "Mental Health & Wellbeing", "Educational Psychology"],
+        biography: "Dr. Smritikana Ghosh is an Assistant Professor in the University Department of Psychology at Dr. Shyama Prasad Mukherjee University, Ranchi, Jharkhand. She actively engages in behavioral research, psychological assessment, and higher education academic mentoring."
+    },
     {
         name: "Dr. Sarita Devi",
         title: "Advisory Member",
@@ -173,8 +227,9 @@ const SkeletonCard = () => (
     </div>
 );
 
-const MemberCard = ({ member, onSelect, badgeClass = "bg-primary/10 text-primary" }) => {
+const AdvisoryMemberCard = ({ member, onSelect, badgeClass = "bg-primary/10 text-primary" }) => {
     const [imgError, setImgError] = useState(false);
+    const imageAlt = member.altText || `${member.name}, ${member.title}`;
 
     return (
         <div
@@ -190,81 +245,136 @@ const MemberCard = ({ member, onSelect, badgeClass = "bg-primary/10 text-primary
                 }
             }}
         >
-            <div className="flex items-center gap-4 mb-5">
-                <div className="w-16 h-16 shrink-0 rounded-full overflow-hidden border border-[#E9E5DD] relative bg-[#F7F4EC] flex items-center justify-center">
-                    {member.image && !imgError ? (
-                        <picture>
-                            <source srcSet={encodeURI(member.image.replace(/\.(jpeg|jpg|png)$/i, '.webp'))} type="image/webp" />
-                            <img
-                                src={encodeURI(member.image)}
-                                alt={`${member.name}, ${member.title}`}
-                                width="64"
-                                height="64"
-                                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                                loading="lazy"
-                                decoding="async"
-                                onError={() => setImgError(true)}
-                            />
-                        </picture>
-                    ) : (
-                        <UserCircle2 className="w-10 h-10 text-slate-300" />
+            <div>
+                <div className="flex items-center gap-4 mb-5">
+                    <div className="w-16 h-16 shrink-0 rounded-full overflow-hidden border border-[#E9E5DD] relative bg-[#F7F4EC] flex items-center justify-center">
+                        {member.image && !imgError ? (
+                            <picture>
+                                <source srcSet={encodeURI(member.image.replace(/\.(jpeg|jpg|png)$/i, '.webp'))} type="image/webp" />
+                                <img
+                                    src={encodeURI(member.image)}
+                                    alt={imageAlt}
+                                    width="64"
+                                    height="64"
+                                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                                    loading="lazy"
+                                    decoding="async"
+                                    onError={() => setImgError(true)}
+                                />
+                            </picture>
+                        ) : (
+                            <UserCircle2 className="w-10 h-10 text-slate-300" />
+                        )}
+                    </div>
+                    <div>
+                        <span className="inline-block px-2.5 py-0.5 text-[8px] font-bold uppercase tracking-wider rounded mb-1.5 bg-primary/10 text-primary">
+                            {member.title}
+                        </span>
+                        <h3 className="text-base font-serif font-bold text-dark group-hover:text-primary transition-colors leading-tight">
+                            {member.name}
+                        </h3>
+                    </div>
+                </div>
+
+                <div className="space-y-2.5 mb-5 text-xs text-slate-600 font-medium">
+                    {member.designation && (
+                        <div className="flex items-start gap-2">
+                            <GraduationCap className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                            <span className="font-bold text-dark leading-snug">{member.designation}</span>
+                        </div>
+                    )}
+                    {member.department && (
+                        <div className="flex items-start gap-2">
+                            <BookOpen className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                            <span className="leading-snug">
+                                {member.department.startsWith('Department') || member.department.startsWith('University Department') || member.department.includes('&') 
+                                    ? member.department 
+                                    : `Department of ${member.department}`}
+                            </span>
+                        </div>
+                    )}
+                    {member.institution && (
+                        <div className="flex items-start gap-2">
+                            <Landmark className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                            <span className="text-slate-600 leading-snug">{member.institution}</span>
+                        </div>
+                    )}
+                    <div className="flex items-start gap-2 text-[10px] text-slate-400 mt-1">
+                        <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                        <span>
+                            {member.city && `${member.city}, `}
+                            {member.state && `${member.state}, `}
+                            {member.country}
+                        </span>
+                    </div>
+
+                    {member.professionalExperience && (
+                        <div className="pt-2.5 border-t border-[#E9E5DD]/70">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                                Professional Experience
+                            </span>
+                            <p className="text-[11px] text-slate-700 leading-snug font-medium">
+                                {member.professionalExperience}
+                            </p>
+                        </div>
+                    )}
+
+                    {member.leadershipPositions && member.leadershipPositions.length > 0 && (
+                        <div className="pt-2.5 border-t border-[#E9E5DD]/70">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5 flex items-center gap-1">
+                                <Users className="w-3 h-3 text-primary" /> Social & Institutional Leadership
+                            </span>
+                            <ul className="space-y-1">
+                                {member.leadershipPositions.map((pos, idx) => (
+                                    <li key={idx} className="text-[10.5px] text-slate-600 leading-tight flex items-start gap-1.5">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1 shrink-0" />
+                                        <span>{pos}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     )}
                 </div>
-                <div>
-                    <span className="inline-block px-2.5 py-0.5 text-[8px] font-bold uppercase tracking-wider rounded mb-1.5 bg-primary/10 text-primary">
-                        {member.title}
-                    </span>
-                    <h3 className="text-base font-serif font-bold text-dark group-hover:text-primary transition-colors leading-tight">
-                        {member.name}
-                    </h3>
-                </div>
             </div>
 
-            <div className="space-y-2.5 flex-grow mb-5 text-xs text-slate-600 font-medium">
-                {member.designation && (
-                    <div className="flex items-start gap-2">
-                        <GraduationCap className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                        <span className="font-bold text-dark leading-snug">{member.designation}</span>
+            <div className="pt-3.5 border-t border-[#E9E5DD]/60 mt-auto flex flex-col gap-2">
+                {(member.email || member.phone) ? (
+                    <div className="space-y-1.5 text-xs text-slate-600 font-sans">
+                        {member.email && (
+                            <a 
+                                href={`mailto:${member.email}`} 
+                                onClick={(e) => e.stopPropagation()} 
+                                className="text-slate-600 hover:text-primary transition-colors flex items-center gap-1.5 font-sans truncate"
+                                title={`Email ${member.name}: ${member.email}`}
+                            >
+                                <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                                <span className="truncate text-[11px] font-medium">{member.email}</span>
+                            </a>
+                        )}
+                        {member.phone && (
+                            <a 
+                                href={`tel:${member.phone.replace(/[\s-]/g, '')}`} 
+                                onClick={(e) => e.stopPropagation()} 
+                                className="text-slate-600 hover:text-primary transition-colors flex items-center gap-1.5 font-sans"
+                                title={`Call ${member.name}: ${member.phone}`}
+                            >
+                                <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                                <span className="text-[11px] font-medium">{member.phone}</span>
+                            </a>
+                        )}
                     </div>
-                )}
-                {member.department && (
-                    <div className="flex items-start gap-2">
-                        <BookOpen className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                        <span className="leading-snug">Department of {member.department}</span>
-                    </div>
-                )}
-                {member.institution && (
-                    <div className="flex items-start gap-2">
-                        <Landmark className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
-                        <span className="text-slate-600 leading-snug">{member.institution}</span>
-                    </div>
-                )}
-                <div className="flex items-start gap-2 text-[10px] text-slate-400 mt-1">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
-                    <span>
-                        {member.city && `${member.city}, `}
-                        {member.state && `${member.state}, `}
-                        {member.country}
-                    </span>
-                </div>
-            </div>
-
-            <div className="pt-4 border-t border-[#E9E5DD]/60 mt-auto flex flex-wrap gap-2 items-center justify-between">
-                {member.email ? (
-                    <a 
-                        href={`mailto:${member.email}`} 
-                        onClick={(e) => e.stopPropagation()} 
-                        className="text-[10px] text-slate-500 hover:text-primary transition-colors flex items-center gap-1 truncate max-w-[150px] font-sans"
-                    >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span className="truncate">{member.email}</span>
-                    </a>
                 ) : (
                     <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 font-sans">Verified Registry</span>
                 )}
-                <span className="text-[9px] font-bold uppercase tracking-wider text-primary group-hover:text-primary-dark transition-colors inline-flex items-center gap-1">
-                    Profile <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </span>
+                
+                <div className="flex items-center justify-between pt-1 border-t border-[#E9E5DD]/30">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 font-sans">
+                        Verified Advisor
+                    </span>
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-primary group-hover:text-primary-dark transition-colors inline-flex items-center gap-1">
+                        Profile <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
+                </div>
             </div>
         </div>
     );
@@ -272,44 +382,84 @@ const MemberCard = ({ member, onSelect, badgeClass = "bg-primary/10 text-primary
 
 const MemberDetailModal = ({ member, onClose }) => {
     if (!member) return null;
+    const imageAlt = member.altText || `${member.name} – ${member.designation} and ${member.title} of Sanmati Journal.`;
     
     return (
         <Modal
             isOpen={!!member}
             onClose={onClose}
-            title="Academic Profile"
+            title="Academic & Advisory Profile"
             size="lg"
         >
             <div className="p-4 space-y-6 bg-[#FFFDF8]">
+                {/* Header Profile with Content Hierarchy */}
                 <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start text-center sm:text-left pb-5 border-b border-[#E9E5DD]">
-                    <div className="w-20 h-20 rounded-full overflow-hidden border border-[#E9E5DD] relative bg-[#F7F4EC] flex items-center justify-center shrink-0">
+                    <div className="w-24 h-24 rounded-full overflow-hidden border border-[#E9E5DD] relative bg-[#F7F4EC] flex items-center justify-center shrink-0 shadow-xs">
                         {member.image ? (
-                            <img 
-                                src={member.image} 
-                                alt={member.name}
-                                className="w-full h-full object-cover object-top"
-                                onError={(e) => { e.target.src = ''; }}
-                            />
+                            <picture>
+                                <source srcSet={encodeURI(member.image.replace(/\.(jpeg|jpg|png)$/i, '.webp'))} type="image/webp" />
+                                <img 
+                                    src={encodeURI(member.image)} 
+                                    alt={imageAlt}
+                                    className="w-full h-full object-cover object-top"
+                                    onError={(e) => { e.target.src = ''; }}
+                                />
+                            </picture>
                         ) : (
-                            <UserCircle2 className="w-10 h-10 text-slate-350" />
+                            <UserCircle2 className="w-12 h-12 text-slate-350" />
                         )}
                     </div>
                     <div className="flex-1 space-y-1.5">
                         <span className="inline-block px-2 py-0.5 bg-primary/10 text-primary text-[9px] font-bold uppercase tracking-wider rounded">
                             {member.title}
                         </span>
-                        <h3 className="text-xl font-serif font-bold text-dark leading-tight">
-                            {member.name}
+                        <h3 className="text-xl sm:text-2xl font-serif font-bold text-dark leading-tight tracking-wide">
+                            {member.name.toUpperCase()}
                         </h3>
-                        <p className="text-xs font-bold text-[#C77D5B]">{member.designation}</p>
-                        <p className="text-xs text-slate-500 font-medium">
-                            {member.institution} {member.department && `· Dept. of ${member.department}`}
+                        <p className="text-xs sm:text-sm font-serif italic text-primary font-medium">
+                            {member.designation} | {member.title}
                         </p>
+                        {member.institution && (
+                            <p className="text-xs text-slate-500 font-medium">
+                                {member.institution} {member.department && `· ${member.department}`}
+                            </p>
+                        )}
                         <p className="text-[10px] text-slate-400">
                             {member.city && `${member.city}, `}{member.state && `${member.state}, `}{member.country}
                         </p>
                     </div>
                 </div>
+
+                {/* Professional Experience Section */}
+                {member.professionalExperience && (
+                    <div className="space-y-1.5 bg-[#F7F4EC] p-4 rounded-xl border border-[#E9E5DD]">
+                        <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <Briefcase className="w-3.5 h-3.5 text-primary" /> Professional Experience
+                        </h4>
+                        <p className="text-xs text-slate-700 leading-relaxed font-medium">
+                            {member.professionalExperience}
+                        </p>
+                    </div>
+                )}
+
+                {/* Social & Institutional Leadership Section */}
+                {member.leadershipPositions && member.leadershipPositions.length > 0 && (
+                    <div className="space-y-2.5 bg-[#F7F4EC] p-4 rounded-xl border border-[#E9E5DD]">
+                        <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <Users className="w-3.5 h-3.5 text-primary" /> Social & Institutional Leadership
+                        </h4>
+                        <ol className="space-y-2 text-xs text-slate-700 font-medium">
+                            {member.leadershipPositions.map((pos, idx) => (
+                                <li key={idx} className="flex items-start gap-2.5">
+                                    <span className="w-5 h-5 rounded-full bg-white border border-[#E9E5DD] text-primary flex items-center justify-center shrink-0 text-[10px] font-bold shadow-xs">
+                                        {idx + 1}
+                                    </span>
+                                    <span className="leading-snug pt-0.5">{pos}</span>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                )}
 
                 {member.biography && (
                     <div className="space-y-1.5">
@@ -322,7 +472,7 @@ const MemberDetailModal = ({ member, onClose }) => {
 
                 {member.researchInterests && member.researchInterests.length > 0 && (
                     <div className="space-y-2">
-                        <h4 className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Research Interests</h4>
+                        <h4 className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Research & Focus Areas</h4>
                         <div className="flex flex-wrap gap-1.5">
                             {member.researchInterests.map((interest, i) => (
                                 <span key={i} className="px-2.5 py-0.5 rounded bg-[#F7F4EC] border border-[#E9E5DD] text-slate-600 text-[10px] font-bold">
@@ -340,7 +490,15 @@ const MemberDetailModal = ({ member, onClose }) => {
                                 href={`mailto:${member.email}`}
                                 className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#F7F4EC] hover:bg-[#E9E5DD] text-dark text-xs font-bold rounded border border-[#E9E5DD] transition-colors"
                             >
-                                <Mail className="w-4 h-4 text-primary" /> Email
+                                <Mail className="w-4 h-4 text-primary" /> {member.email}
+                            </a>
+                        )}
+                        {member.phone && (
+                            <a 
+                                href={`tel:${member.phone.replace(/[\s-]/g, '')}`}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#F7F4EC] hover:bg-[#E9E5DD] text-dark text-xs font-bold rounded border border-[#E9E5DD] transition-colors"
+                            >
+                                <Phone className="w-4 h-4 text-primary" /> {member.phone}
                             </a>
                         )}
                         {member.profileUrl && (
@@ -397,9 +555,13 @@ export default function AdvisoryBoard() {
     const filteredMembers = useMemo(() => {
         return ADVISORY_MEMBERS.filter(m => {
             const matchesSearch = searchQuery === '' || 
-                m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                m.institution.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                (m.biography && m.biography.toLowerCase().includes(searchQuery.toLowerCase()));
+                (m.name && m.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                (m.institution && m.institution.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                (m.designation && m.designation.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                (m.department && m.department.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                (m.professionalExperience && m.professionalExperience.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                (m.biography && m.biography.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                (m.city && m.city.toLowerCase().includes(searchQuery.toLowerCase()));
 
             const matchesDesignation = designationFilter === 'all' || m.designation === designationFilter;
             const matchesState = stateFilter === 'all' || m.state === stateFilter;
@@ -422,7 +584,26 @@ export default function AdvisoryBoard() {
             "@type": "AboutPage",
             "name": "Advisory Board - Sanmati Spectrum of Knowledge",
             "url": "https://sanmatijournal.in/editorial-team/advisory-board",
-            "description": "Eminent scholars and visionaries guiding the strategic governance of Sanmati Spectrum Journal."
+            "description": "Eminent scholars, architects, and visionaries guiding the strategic governance of Sanmati Spectrum Journal.",
+            "mainEntity": {
+                "@type": "ItemList",
+                "itemListElement": ADVISORY_MEMBERS.map((m, idx) => ({
+                    "@type": "ListItem",
+                    "position": idx + 1,
+                    "item": {
+                        "@type": "Person",
+                        "name": m.name,
+                        "jobTitle": `${m.designation}, ${m.title}`,
+                        ...(m.institution ? {
+                            "worksFor": {
+                                "@type": "Organization",
+                                "name": m.institution
+                            }
+                        } : {}),
+                        "description": m.professionalExperience || m.biography
+                    }
+                }))
+            }
         },
         breadcrumb: [
             { name: 'Home', url: '/' },
